@@ -1,0 +1,79 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYzNjAxOTgsInVzZXJfaWQiOjExfQ.xJesc5sYGsfNwiuEApMFYc_vy1CW6C344jHNSO1F5A4
+@id = image id
+
+
+###
+POST  http://localhost:8080/register
+Content-Type: application/json
+
+{
+  "Username": "User",
+  "Password": "123456789"
+}
+
+###
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "Username": "User",
+  "Password": "123456789"
+}
+
+###
+POST http://localhost:8080/images
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=MyBoundary
+
+--MyBoundary
+Content-Disposition: form-data; name="image"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./test_image.jpg
+--MyBoundary--
+
+###
+GET http://localhost:8080/images/{{id}}
+Authorization: Bearer {{token}}
+
+###
+POST http://localhost:8080/images/{{id}}/transform
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "transformations": {
+    "format": "png",
+    "rotate": 90.5,
+    "flip": "horizontal",
+    "resize": {
+      "width": 800,
+      "height": 600
+    },
+    "crop": {
+      "width": 400,
+      "height": 400,
+      "x": 100,
+      "y": 50
+    },
+    "filters": {
+      "grayscale": false,
+      "sepia": true,
+      "invert": false,
+      "blur": 2.5,
+      "sharpen": 1.2
+    }
+  }
+}
+
+###
+GET http://localhost:8080/images
+Authorization: Bearer {{token}}
+
+###
+DELETE http://localhost:8080/images/{{id}}
+Authorization: Bearer {{token}}
+
+###
+GET http://localhost:8080/images/{{id}}/download
+Authorization: Bearer {{token}}

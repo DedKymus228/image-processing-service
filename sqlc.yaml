@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  - schema: "db/schema.sql"   # Path to CREATE TABLE
+    queries: "db/queries.sql" # Path to SELECT/INSERT
+    engine: "postgresql"
+    gen:
+      go:
+        package: "dbgen"                         # Name package
+        out: "db/dbgen"           # Куда положить готовый код
+        sql_package: "pgx/v5"                    # Обязательно для работы с pgxpool
